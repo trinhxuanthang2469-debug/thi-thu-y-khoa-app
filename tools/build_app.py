@@ -4,7 +4,7 @@
 # Chạy: python3 tools/build_app.py  (sau đó: npm run native && npx cap sync android)
 import re, os, shutil, json, gzip, hashlib, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.environ.get('TTYK_SRC', '/home/claude/demo/index.acct.html')
+SRC = os.environ.get('TTYK_SRC', '/home/claude/demo/index.w3.html')
 PKG = os.environ.get('TTYK_PKG', '/home/claude/pkg')
 OUT = os.environ.get('TTYK_OUT', ROOT + '/www')
 API = os.environ.get('TTYK_API', 'https://thithugphn.vn/')  # máy chủ tài khoản dùng chung với web
