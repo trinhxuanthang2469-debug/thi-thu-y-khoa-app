@@ -54,6 +54,18 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug bundleRelease
 
+      - name: Kiểm tra chữ ký của gói phát hành
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          if [ -n "$ANDROID_KEYSTORE_FILE" ] && jarsigner -verify "$AAB" > /dev/null 2>&1; then
+            FP=$(keytool -printcert -jarfile "$AAB" | grep -m1 'SHA256:' | sed 's/.*SHA256: *//')
+            echo "KET QUA KY: DA KY ($FP)"
+            echo "Gói AAB: **đã ký** bằng khoá tải lên. Dấu vân tay SHA-256: \`$FP\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "KET QUA KY: CHUA KY"
+            echo "Gói AAB: **chưa ký** (chưa khai báo đủ 4 secrets). Gói này chưa tải lên Google Play được." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Tệp cài thử (APK)
         uses: actions/upload-artifact@v4
         with:
