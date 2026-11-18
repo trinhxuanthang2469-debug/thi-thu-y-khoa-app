@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Thi Thử Y Khoa</string>
+    <string name="title_activity_main">Thi Thử Y Khoa</string>
+    <string name="package_name">vn.thithugphn.app</string>
+    <string name="custom_url_scheme">vn.thithugphn.app</string>
+    <!-- ID ứng dụng AdMob. Đây là ID THỬ của Google; thay bằng ID thật (dạng ca-app-pub-xxxx~yyyy) trước khi phát hành. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

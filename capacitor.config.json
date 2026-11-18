@@ -1,0 +1,11 @@
+{
+  "appId": "vn.thithugphn.app",
+  "appName": "Thi Thử Y Khoa",
+  "webDir": "www",
+  "backgroundColor": "#0B1F3A",
+  "android": {
+    "backgroundColor": "#0B1F3A",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
