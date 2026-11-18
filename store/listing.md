@@ -10,6 +10,7 @@
 | Email liên hệ | thanhhaimedical@gmail.com |
 | Trang web | https://thithugphn.vn |
 | Chính sách quyền riêng tư | https://thithugphn.vn/chinh-sach-ung-dung/ |
+| Địa chỉ yêu cầu xoá tài khoản | https://thithugphn.vn/chinh-sach-ung-dung/#xoa-tai-khoan |
 | Có quảng cáo | Có |
 | Giá | Miễn phí |
 
@@ -23,7 +24,9 @@ Thi Thử Y Khoa giúp bạn luyện tập cho kỳ kiểm tra đánh giá năng
 • Xem điểm theo đề mục và lĩnh vực năng lực sau khi nộp bài
 • Sổ câu sai: ôn lại đến khi làm đúng
 • Thoát giữa chừng vẫn giữ bài đang làm
-• Dùng được khi không có mạng, không cần tạo tài khoản
+• Làm thử không cần tài khoản; đăng ký miễn phí để thi thử và lưu kết quả
+• Dùng chung tài khoản với trang thithugphn.vn, kết quả đồng bộ giữa điện thoại và máy tính
+• Vẫn làm bài được khi mất mạng
 
 Câu hỏi do nhóm biên soạn của ứng dụng xây dựng theo danh mục vấn đề và ma trận đề trong các Quyết định 22, 48, 49 và 51/QĐ-HĐYKQG. Đây không phải đề kiểm tra chính thức.
 
@@ -33,14 +36,19 @@ Tuyên bố: ứng dụng do Công ty Cổ phần Y Dược Thanh Hải phát tr
 
 | Câu hỏi | Trả lời |
 |---|---|
-| Ứng dụng có thu thập hoặc chia sẻ dữ liệu người dùng không? | Có (do bộ công cụ quảng cáo Google AdMob) |
-| Loại dữ liệu | Mã nhận dạng thiết bị hoặc mã nhận dạng khác; Vị trí gần đúng; Tương tác với ứng dụng; Dữ liệu chẩn đoán |
-| Mục đích | Quảng cáo hoặc tiếp thị; Phân tích; Phòng chống gian lận |
-| Dữ liệu có được mã hoá khi truyền không? | Có |
-| Người dùng có thể yêu cầu xoá dữ liệu không? | Ứng dụng không lưu dữ liệu người dùng trên máy chủ; dữ liệu trên máy xoá bằng cách gỡ ứng dụng |
+| Ứng dụng có thu thập hoặc chia sẻ dữ liệu người dùng không? | Có |
+| Dữ liệu do ứng dụng thu thập (khi người dùng đăng ký) | Thông tin cá nhân: họ tên, địa chỉ email, mã nhận dạng người dùng (tên tài khoản), số điện thoại (không bắt buộc). Hoạt động trong ứng dụng: kết quả làm bài |
+| Mục đích của dữ liệu trên | Chức năng của ứng dụng; quản lý tài khoản |
+| Dữ liệu do bộ công cụ quảng cáo Google AdMob thu thập | Mã nhận dạng thiết bị hoặc mã nhận dạng khác; vị trí gần đúng; tương tác với ứng dụng; dữ liệu chẩn đoán |
+| Mục đích của dữ liệu quảng cáo | Quảng cáo hoặc tiếp thị; phân tích; phòng chống gian lận |
+| Dữ liệu có được mã hoá khi truyền không? | Có (HTTPS) |
+| Người dùng có thể yêu cầu xoá dữ liệu không? | Có: tự xoá tài khoản trong ứng dụng (Thông tin tài khoản → Xóa tài khoản) hoặc theo hướng dẫn tại địa chỉ yêu cầu xoá tài khoản |
+| Ứng dụng có cho tạo tài khoản không? | Có: tên tài khoản và mật khẩu |
 | Ứng dụng có dùng mã nhận dạng quảng cáo không? | Có |
 
-Bảng trên là gợi ý theo tài liệu của AdMob; khi khai báo cần đối chiếu với hướng dẫn hiện hành của Google.
+Bảng trên là gợi ý; khi khai báo cần đối chiếu với hướng dẫn hiện hành của Google và của AdMob.
+
+Google Play sẽ cần một tài khoản dùng thử để duyệt ứng dụng (mục "Quyền truy cập ứng dụng"): tạo sẵn một tài khoản trên thithugphn.vn và cung cấp tên đăng nhập, mật khẩu cho Google ở mục đó.
 
 ## Phân loại nội dung và đối tượng
 

@@ -5,8 +5,9 @@
 Khác với trang web:
 
 - Không có mục Tin tức; chỉ có liên kết sang hoidongykhoaquocgia.vn.
-- Không có tài khoản, không gọi máy chủ. Kết quả, bài đang làm và sổ câu sai lưu trên máy.
-- Ngân hàng 2.879 câu nằm sẵn trong ứng dụng, dùng được khi không có mạng.
+- Đăng ký, đăng nhập bằng cùng tài khoản với trang web (máy chủ thithugphn.vn). Ứng dụng giữ phiên bằng token, không dùng cookie.
+- Ngân hàng 2.879 câu nằm sẵn trong ứng dụng. Khi mất mạng vẫn làm bài được; kết quả được giữ trên máy và tự đồng bộ lên máy chủ khi có mạng lại.
+- Người dùng tự xoá được tài khoản trong mục Thông tin tài khoản (Google Play yêu cầu).
 - Quảng cáo banner AdMob ở đáy màn hình.
 
 ## Lấy tệp cài đặt
@@ -29,7 +30,7 @@ Cũng có thể bấm **Run workflow** trong thẻ Actions để dựng lại m�
 2. **Khai báo khoá ký** trong Settings → Secrets and variables → Actions của kho:
    `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
    Chưa khai báo thì tệp AAB chưa được ký và Google Play sẽ không nhận.
-3. **Chính sách quyền riêng tư**: https://thithugphn.vn/chinh-sach-ung-dung/
+3. **Chính sách quyền riêng tư**: https://thithugphn.vn/chinh-sach-ung-dung/ · **Địa chỉ hướng dẫn xoá tài khoản**: https://thithugphn.vn/chinh-sach-ung-dung/#xoa-tai-khoan
 4. **Nội dung trang ứng dụng trên Google Play**: xem `store/listing.md`; biểu tượng 512×512 ở `store/icon-512.png`.
 
 ## Cấu trúc

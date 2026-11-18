@@ -1,12 +1,13 @@
 # Dựng thư mục www/ của ứng dụng từ mã nguồn trang web (bản trước khi thêm mục Tin tức).
-# Khác trang web: không gọi máy chủ, không tài khoản (kết quả lưu trên máy), không có mục Tin tức,
+# Khác trang web: không có mục Tin tức; tài khoản dùng chung với web qua API (token, không cookie);
 # chỉ dẫn liên kết sang trang chính thức của Hội đồng Y khoa Quốc gia.
 # Chạy: python3 tools/build_app.py  (sau đó: npm run native && npx cap sync android)
 import re, os, shutil, json, gzip, hashlib, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.environ.get('TTYK_SRC', '/home/claude/demo/index.lich.html')
+SRC = os.environ.get('TTYK_SRC', '/home/claude/demo/index.acct.html')
 PKG = os.environ.get('TTYK_PKG', '/home/claude/pkg')
-OUT = ROOT + '/www'
+OUT = os.environ.get('TTYK_OUT', ROOT + '/www')
+API = os.environ.get('TTYK_API', 'https://thithugphn.vn/')  # máy chủ tài khoản dùng chung với web
 s = open(SRC).read()
 
 def rep(a, b, n=1):
@@ -14,21 +15,11 @@ def rep(a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:90])
     s = s.replace(a, b)
 
-# 1. Không dùng máy chủ: liên kết trang tĩnh trỏ ra website, bỏ gọi API
+# 1. Liên kết tới các trang tĩnh (kỳ thi, đề thi thử…) trỏ ra website; tài khoản dùng chung với web qua API (xem demo/acct.py)
 rep("const WEBPG=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use);", "const WEBPG=false;")
-rep("if(!(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol)){try{const r=await fetch('api/me'", "if(false){try{const r=await fetch('api/me'")
-# 2. Không tài khoản: luôn có một hồ sơ cục bộ để dùng đủ chức năng (chọn đề mục, thi thử, sổ câu sai)
-rep("ST={mode:'local',ready:true}}catch(e){ST={mode:'mem',ready:true}}",
-    "ST={mode:'local',ready:true}}catch(e){ST={mode:'mem',ready:true}}\n  if(!authed())P={username:'thiet-bi',name:'Người dùng',phone:'',email:'',spec:(P&&P.spec)||'',pwSalt:'',pwHash:'',verified:true};")
-rep("""${authed()?`<span class="row">${ADMIN?'<a class="btn sm" href="/quan-tri/">Quản trị</a>':''}<a class="btn sm ghost" href="#dang-ky">${esc(P.username||P.name)}</a><button class="btn sm ghost" id="lo">Đăng xuất</button></span>`:`<span class="row"><a class="btn sm ghost" href="#dang-nhap">Đăng nhập</a><a class="btn sm" href="#dang-ky">Đăng ký</a></span>`}""", "")
-rep("'#dang-nhap':signin,'#dang-ky':login,", "'#dang-nhap':home,'#dang-ky':home,")
-rep("""[P.username,P.name,P.email,P.phone,P.spec].filter(Boolean).map(esc).join(' · ')+' · <a href="#dang-ky">Sửa thông tin</a>'""", "'Kết quả các lần luyện tập và thi thử trên thiết bị này.'")
-rep("'Thông tin và kết quả chỉ lưu trên trình duyệt này.'", "'Kết quả chỉ lưu trên thiết bị này, không gửi lên máy chủ. Gỡ ứng dụng hoặc xóa dữ liệu ứng dụng sẽ làm mất kết quả.'")
-rep("['Tôi có phải đăng ký hay trả phí không?','Bạn có thể làm thử ngay mà không cần tài khoản. Đăng ký miễn phí để chọn đề mục, thi thử tính giờ, lưu kết quả và ôn lại câu sai. Hiện mọi nội dung trên trang đều miễn phí.']",
-    "['Ứng dụng có mất phí hay cần tài khoản không?','Ứng dụng miễn phí và không cần tài khoản. Ứng dụng có hiển thị quảng cáo để duy trì hoạt động.']")
-# 3. Chân trang và phần tin chính thức
+# 2. Chân trang và phần tin chính thức (ứng dụng không có mục Tin tức)
 rep("""<strong style="color:#fff">Chính sách &amp; quy định</strong>${PLINKS().join('')}""",
-    """<strong style="color:#fff">Ứng dụng</strong><a href="https://thithugphn.vn/chinh-sach-ung-dung/">Chính sách quyền riêng tư</a><a href="https://thithugphn.vn/">Trang web thithugphn.vn</a><a href="https://hoidongykhoaquocgia.vn/">Hội đồng Y khoa Quốc gia (trang chính thức)</a>""")
+    """<strong style="color:#fff">Chính sách &amp; quy định</strong>${PLINKS().join('')}<a href="https://thithugphn.vn/chinh-sach-ung-dung/">Quyền riêng tư của ứng dụng</a>""")
 rep("<section><h2>Câu hỏi thường gặp</h2>${FAQ()",
     """<section><h2>Tin chính thức về kỳ kiểm tra</h2><p class="sub">Ứng dụng không đăng tin tức. Thông báo, lịch và văn bản chính thức xem tại Cổng thông tin của Hội đồng Y khoa Quốc gia. Ứng dụng do ${esc(OWN)} phát triển, không thuộc và không đại diện cho Hội đồng Y khoa Quốc gia hay cơ quan nhà nước nào.</p><div class="row" style="justify-content:flex-start"><a class="btn ghost" href="https://hoidongykhoaquocgia.vn/tin-tuc">Mở hoidongykhoaquocgia.vn</a></div></section><section><h2>Câu hỏi thường gặp</h2>${FAQ()""")
 assert 'NEWS' not in s and 'tin-tuc\'' not in s, 'bản nguồn phải là bản chưa có mục Tin tức'
@@ -88,7 +79,7 @@ for n, c in {'app-core.js': core, 'bank-init.js': bank_init, 'app-ui.js': ui, 'b
 shutil.copy(PKG + '/node_modules/fflate/umd/index.js', OUT + '/assets/gunzip.js')
 shutil.copy(PKG + '/brand/favicon.svg', OUT + '/favicon.svg')
 # Nội dung chỉ nằm trong ứng dụng; cho phép script nội tuyến vì Capacitor chèn cầu nối gốc trên WebView cũ.
-CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' " + API.rstrip('/') + "; base-uri 'none'; form-action 'none'"
 html = f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -102,6 +93,7 @@ html = f'''<!DOCTYPE html>
 </head>
 <body>
 <div id="app"><div class="boot"><div class="bt"><i id="boot-bar"></i></div><span id="boot-msg">Đang mở ngân hàng câu hỏi…</span><button class="btn sm ghost" id="boot-retry" hidden>Thử lại</button></div></div>
+<script src="assets/app-config.js?v={v}"></script>
 <script src="assets/app-core.js?v={v}"></script>
 <script src="assets/boot.js?v={v}"></script>
 <script src="assets/native.js?v={v}"></script>
@@ -109,5 +101,6 @@ html = f'''<!DOCTYPE html>
 </html>
 '''
 open(OUT + '/index.html', 'w').write(html)
+open(OUT + '/assets/app-config.js', 'w').write('// Cấu hình của ứng dụng di động\nwindow.TTYK_APP=true;\nwindow.TTYK_API=' + json.dumps(API) + ';\n')
 tot = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
 print('www built', v, 'bank', len(gz), 'total', tot)
