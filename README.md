@@ -46,3 +46,11 @@ Cũng có thể bấm **Run workflow** trong thẻ Actions để dựng lại m�
 Mã ứng dụng: `vn.thithugphn.app`. Yêu cầu Android 7.0 trở lên.
 
 Kho này chứa toàn bộ ngân hàng câu hỏi kèm đáp án, nên để ở chế độ riêng tư.
+
+## Bản iOS
+
+- Thư mục `ios/` là dự án Xcode do Capacitor sinh (dùng Swift Package Manager, không cần CocoaPods). Chỉ chạy trên iPhone, màn hình dọc.
+- Quy trình `.github/workflows/ios.yml` chạy trên máy macOS của GitHub: luôn dựng thử cho trình giả lập; nếu kho có đủ 4 secrets thì đóng gói, ký tự động và gửi lên App Store Connect (TestFlight).
+- Secrets cần có: `APPLE_TEAM_ID` (mã nhóm 10 ký tự), `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (dán nguyên văn nội dung tệp `AuthKey_XXXX.p8` của khóa App Store Connect API).
+- Mã AdMob iOS đang là mã thử của Google: `GADApplicationIdentifier` trong `ios/App/App/Info.plist` và `iosBanner` trong `src/ads.json`.
+- Dựng lại biểu tượng và màn hình chờ: `python3 tools/make_ios_assets.py`.
