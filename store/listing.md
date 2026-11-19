@@ -37,7 +37,7 @@ Tuyên bố: ứng dụng do Công ty Cổ phần Y Dược Thanh Hải phát tr
 | Câu hỏi | Trả lời |
 |---|---|
 | Ứng dụng có thu thập hoặc chia sẻ dữ liệu người dùng không? | Có |
-| Dữ liệu do ứng dụng thu thập (khi người dùng đăng ký) | Thông tin cá nhân: họ tên, địa chỉ email, mã nhận dạng người dùng (tên tài khoản), số điện thoại (không bắt buộc). Hoạt động trong ứng dụng: kết quả làm bài |
+| Dữ liệu do ứng dụng thu thập (khi người dùng đăng ký) | Thông tin cá nhân: họ tên, địa chỉ email, mã nhận dạng người dùng (tên tài khoản), số điện thoại. Hoạt động trong ứng dụng: kết quả làm bài |
 | Mục đích của dữ liệu trên | Chức năng của ứng dụng; quản lý tài khoản |
 | Dữ liệu do bộ công cụ quảng cáo Google AdMob thu thập | Mã nhận dạng thiết bị hoặc mã nhận dạng khác; vị trí gần đúng; tương tác với ứng dụng; dữ liệu chẩn đoán |
 | Mục đích của dữ liệu quảng cáo | Quảng cáo hoặc tiếp thị; phân tích; phòng chống gian lận |
