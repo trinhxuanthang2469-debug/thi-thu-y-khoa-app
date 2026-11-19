@@ -2,7 +2,7 @@
   "name": "thi-thu-y-khoa-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Ứng dụng Android Thi Thử Y Khoa (Capacitor)",
+  "description": "Ứng dụng Thi Thử Y Khoa cho Android và iOS (Capacitor)",
   "scripts": {
     "native": "esbuild src/native.js --bundle --format=iife --target=es2019 --minify --outfile=www/assets/native.js",
     "sync": "cap sync android"
@@ -12,7 +12,8 @@
     "@capacitor/android": "^8.6.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/cli": "^8.6.2",
-    "@capacitor/core": "^8.6.2"
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
