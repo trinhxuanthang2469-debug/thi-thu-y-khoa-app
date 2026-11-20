@@ -13,10 +13,12 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 45
     env:
-      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      # Key ID, Issuer ID và Team ID chỉ là mã định danh (không dùng được nếu thiếu khóa riêng),
+      # nên để sẵn ở đây; secret cùng tên (nếu có) sẽ được ưu tiên. Bí mật thật duy nhất là ASC_KEY_P8.
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || '9ZQ36U3BVM' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || '6377f428-9083-4775-a305-0316475e6844' }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID || '5NAH3V7PV8' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +37,9 @@ jobs:
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -n 40
           echo "KET QUA IOS: DUNG THU THANH CONG"
           echo "Bản iOS: **dựng thử thành công** (chưa ký)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Nhắc khi chưa có khóa riêng
+        if: env.ASC_KEY_P8 == ''
+        run: echo "Chưa có secret **ASC_KEY_P8** nên chưa ký và gửi lên Apple." >> "$GITHUB_STEP_SUMMARY"
       - name: Đóng gói, ký và gửi lên TestFlight
         if: env.ASC_KEY_ID != '' && env.ASC_ISSUER_ID != '' && env.ASC_KEY_P8 != '' && env.APPLE_TEAM_ID != ''
         shell: bash
