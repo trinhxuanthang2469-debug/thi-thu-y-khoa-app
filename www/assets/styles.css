@@ -206,4 +206,43 @@ button.opt:disabled:hover{border-color:var(--line2)}
 @media(max-width:1060px){.hdr .links a{padding:7px 6px;font-size:13.5px}.acct .un{display:none}.acct .me{padding:3px}.acct .adm{padding:6px 10px}.hdr nav{gap:8px}}
 @media(max-width:900px){.hdr nav{flex-wrap:wrap;padding:10px 0}.hdr .links{flex-wrap:wrap}.hdr .menu .links a{border-radius:6px;padding:13px 10px}.acct{flex-wrap:wrap}.acct .out span{display:inline}.acct .me{max-width:none;padding:4px 12px 4px 4px}.acct .un{display:inline}.hdr .menu .links a{font-size:16px}}
 @media(max-width:640px){.trow.tp{grid-template-columns:1fr auto;row-gap:6px}.trow.tp .track{grid-column:1/-1;order:3}.lbrow{grid-template-columns:36px 1.4fr 48px 1fr}.lbrow>span:nth-child(4){display:none}.today-n{font-size:32px}}
+
+/* ===== FX 3D ===== */
+.btn{position:relative;overflow:hidden;box-shadow:0 4px 0 #C98A12,0 8px 16px rgba(0,0,0,.25);transition:transform .12s ease,box-shadow .12s ease,background .2s}
+.btn.ghost{box-shadow:0 4px 0 #0A1A33,0 8px 16px rgba(0,0,0,.25)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 #C98A12,0 3px 8px rgba(0,0,0,.25)}
+.btn.ghost:active{box-shadow:0 0 0 #0A1A33,0 3px 8px rgba(0,0,0,.25)}
+.hdr .links a,.segb,.acct .me,.acct .out{position:relative;overflow:hidden;transition:transform .12s ease,background .15s,color .15s}
+.hdr .links a:active,.segb:active{transform:translateY(2px) scale(.97)}
+button.opt:not(:disabled),label.opt{transition:transform .12s ease,box-shadow .12s ease,border-color .15s,background .15s;box-shadow:0 3px 0 rgba(5,15,31,.85)}
+button.opt:not(:disabled):active,label.opt:active{transform:translateY(3px);box-shadow:0 0 0 rgba(5,15,31,.85)}
+.fx-rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.4);pointer-events:none;animation:fxRip .6s ease-out forwards}
+@keyframes fxRip{to{transform:scale(4);opacity:0}}
+a.card,button.card{position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .15s;will-change:transform}
+a.card::after,button.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),transparent 45%);opacity:0;transition:opacity .2s}
+a.card.fx-hov::after,button.card.fx-hov::after{opacity:1}
+.fx-press{animation:fxPress .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fxPress{0%{transform:none}35%{transform:perspective(800px) scale(.95) translateZ(-24px)}100%{transform:none}}
+.opts.fx-p{perspective:1000px}
+.fx-flip{animation:fxFlip .6s cubic-bezier(.3,1.35,.5,1) both;backface-visibility:hidden}
+@keyframes fxFlip{0%{transform:perspective(700px) rotateX(-90deg);opacity:.2}100%{transform:none;opacity:1}}
+.fx-lift{animation:fxFlip .6s cubic-bezier(.3,1.35,.5,1) .45s both,fxGlow 1.6s ease .9s 1}
+@keyframes fxGlow{0%{box-shadow:0 0 0 0 rgba(110,231,168,.55)}100%{box-shadow:0 0 0 14px rgba(110,231,168,0)}}
+.fx-shake{animation:fxShake .42s}
+@keyframes fxShake{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.fx-dim{opacity:.5;transition:opacity .4s}
+.fx-unfold{transform-origin:top center;animation:fxUnfold .65s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes fxUnfold{0%{transform:perspective(900px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.fx-qin{animation:fxQin .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes fxQin{0%{opacity:0;transform:perspective(900px) rotateY(-18deg) translateX(30px)}100%{opacity:1;transform:none}}
+.score .big.fx-coin{display:inline-block;animation:fxCoin 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxCoin{0%{transform:perspective(700px) rotateY(-540deg) scale(.3);opacity:0}60%{opacity:1}100%{transform:none}}
+.score.fx-rise{animation:fxRise .6s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes fxRise{0%{transform:perspective(900px) rotateX(25deg) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+.track .fill.fx-grow{transition:width 1s cubic-bezier(.2,.9,.3,1.1)}
+.bar-f.fx-grow{transform-origin:bottom;animation:fxGrow .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes fxGrow{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+#fx-cf{position:fixed;inset:0;pointer-events:none;z-index:9999}
+@media (prefers-reduced-motion:reduce){.btn,.btn:active,button.opt,label.opt,a.card,button.card,.hdr .links a{transition:none!important;transform:none!important}
+.fx-flip,.fx-lift,.fx-shake,.fx-unfold,.fx-qin,.fx-coin,.fx-rise,.fx-press,.bar-f.fx-grow{animation:none!important}}
 .boot{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);font-size:15px;padding:30vh 24px 60px;text-align:center}.boot .bt{width:min(320px,80vw);height:6px;border-radius:3px;background:var(--card);overflow:hidden}.boot .bt i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}body{padding-bottom:var(--ad-h,0px)}.toast{bottom:calc(18px + var(--ad-h,0px))}*{-webkit-tap-highlight-color:transparent}
