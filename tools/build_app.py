@@ -17,6 +17,8 @@ def rep(a, b, n=1):
 
 # 1. Liên kết tới các trang tĩnh (kỳ thi, đề thi thử…) trỏ ra website; tài khoản dùng chung với web qua API (xem demo/acct.py)
 rep("const WEBPG=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use);", "const WEBPG=false;")
+# 1b. iOS chạy ở capacitor://localhost (không phải http/https): vẫn phải dùng máy chủ tài khoản. Thiếu dòng này, bản iPhone rơi về chế độ lưu cục bộ và không đăng nhập được tài khoản thật (Apple từ chối 2.1, 23/11/2026).
+rep("if(!(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol)){try{const r=await fetch(API+'api/me'", "if(!(window.claude&&window.claude.use)&&(APPM||/^https?:$/.test(location.protocol))){try{const r=await fetch(API+'api/me'")
 # 2. Chân trang và phần tin chính thức (ứng dụng không có mục Tin tức)
 rep("""<strong style="color:#fff">Chính sách &amp; quy định</strong>${PLINKS().join('')}""",
     """<strong style="color:#fff">Chính sách &amp; quy định</strong>${PLINKS().join('')}<a href="https://thithugphn.vn/chinh-sach-ung-dung/">Quyền riêng tư của ứng dụng</a>""")
