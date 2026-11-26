@@ -25,7 +25,7 @@ async function ads() {
     let consent = await AdMob.requestConsentInfo();
     if (consent.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) consent = await AdMob.showConsentForm();
     if (!consent.canRequestAds) return;
-    if (IOS) { try { const t = await AdMob.trackingAuthorizationStatus(); if (t && t.status === 'notDetermined') await AdMob.requestTrackingAuthorization(); } catch (e) { /* từ chối hay lỗi thì vẫn hiện quảng cáo không cá nhân hoá */ } }
+    // Không xin quyền theo dõi (ATT) trên iOS: quảng cáo hiển thị dạng không cá nhân hoá.
     await AdMob.initialize();
     AdMob.addListener(BannerAdPluginEvents.SizeChanged, info => reserve(info && info.height));
     AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => reserve(0));

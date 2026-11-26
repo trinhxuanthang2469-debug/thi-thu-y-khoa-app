@@ -77,8 +77,6 @@
 			<string>cstr6suwn9.skadnetwork</string>
 		</dict>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>Cho phép để quảng cáo hiển thị phù hợp hơn với bạn. Bạn vẫn dùng ứng dụng bình thường nếu từ chối.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIRequiresFullScreen</key>
