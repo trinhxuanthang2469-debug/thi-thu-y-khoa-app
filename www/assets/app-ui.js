@@ -17,7 +17,7 @@ const cleanP=p=>{if(!p||typeof p!=='object')return null;const o={username:str(p.
 const cleanH=a=>Array.isArray(a)?a.filter(r=>r&&typeof r==='object').slice(0,50).map(r=>({at:str(r.at,40),exam:str(r.exam,120),ok:Math.max(0,Math.floor(+r.ok)||0),total:Math.max(0,Math.floor(+r.total)||0),used:Math.max(0,Math.floor(+r.used)||0)})):[];
 let P=null,H=[],next=null,ST={mode:'mem',ready:false,db:null,uid:null},saveQ=Promise.resolve();
 const LS='ttyk-demo',XS='ttyk-exam',BANK={yk:BYK,rh:BRH,ct:BCT,dp:QDP},SIG={};
-const sig=id=>SIG[id]||(SIG[id]=BANK[id].length+'-'+BANK[id].reduce((a,q)=>(a+q.s.length)%1000003,0));
+const SIGA={"yk": {"721-829648": "721-830553"}, "ct": {"733-904760": "733-905574"}, "dp": {"711-756938": "711-762230"}};const sig=id=>SIG[id]||(SIG[id]=(x=>(SIGA[id]&&SIGA[id][x])||x)(BANK[id].length+'-'+BANK[id].reduce((a,q)=>(a+q.s.length)%1000003,0)));
 function packQ(){const B=BANK[EX],ix=new Map(B.map((q,i)=>[q.s,i]));return Q.map(q=>{const i=ix.get(q.s),g=B[i];return [i,q.o.map(t=>g.o.indexOf(t)).join('')]})}
 function saveSess(){if(!S.begun||S.done)return;try{if(!S.pk)S.pk=packQ();localStorage.setItem(XS,JSON.stringify({v:1,u:P&&P.username||'',ex:EX,sig:sig(EX),mini:S.mini===true,end:S.end,cur:S.cur,ans:S.ans,flag:S.flag,q:S.pk}));S.saved=true}catch(e){S.saved=false}}
 function clearSess(){S.pk=null;S.saved=false;try{localStorage.removeItem(XS)}catch(e){}}
