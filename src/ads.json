@@ -1,5 +1,5 @@
 {
-  "testing": true,
-  "androidBanner": "ca-app-pub-3940256099942544/6300978111",
-  "iosBanner": "ca-app-pub-3940256099942544/2934735716"
+  "testing": false,
+  "androidBanner": "ca-app-pub-2050727374201777/6048843414",
+  "iosBanner": "ca-app-pub-2050727374201777/1179660110"
 }

@@ -4,6 +4,6 @@
     <string name="title_activity_main">Ôn Thi Hành Nghề Y</string>
     <string name="package_name">vn.thithugphn.app</string>
     <string name="custom_url_scheme">vn.thithugphn.app</string>
-    <!-- ID ứng dụng AdMob. Đây là ID THỬ của Google; thay bằng ID thật (dạng ca-app-pub-xxxx~yyyy) trước khi phát hành. -->
-    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <!-- ID ứng dụng AdMob thật (tài khoản pub-2050727374201777). -->
+    <string name="admob_app_id">ca-app-pub-2050727374201777~1562803494</string>
 </resources>
