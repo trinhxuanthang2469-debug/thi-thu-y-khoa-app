@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -66,18 +66,14 @@ jobs:
             echo "Gói AAB: **chưa ký** (chưa khai báo đủ 4 secrets). Gói này chưa tải lên Google Play được." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Tệp cài thử (APK)
-        uses: actions/upload-artifact@v4
-        with:
-          name: thi-thu-y-khoa-apk-thu
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Gói phát hành (AAB)
-        uses: actions/upload-artifact@v4
-        with:
-          name: thi-thu-y-khoa-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          retention-days: 7
+      # Kho lưu "artifact" của GitHub Actions hay bị đầy hạn mức -> đưa tệp lên một bản phát hành (release) riêng tư của kho.
+      - name: Đưa APK và AAB lên bản phát hành "android-moi-nhat"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk thi-thu-y-khoa-thu.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab thi-thu-y-khoa.aab
+          gh release view android-moi-nhat >/dev/null 2>&1 || gh release create android-moi-nhat --title "Android mới nhất" --notes "Tự cập nhật sau mỗi lần dựng." --prerelease
+          gh release upload android-moi-nhat thi-thu-y-khoa-thu.apk thi-thu-y-khoa.aab --clobber
+          gh release edit android-moi-nhat --notes "Dựng lúc $(date -u +'%Y-%m-%d %H:%M UTC') từ ${GITHUB_SHA::7}, lượt ${{ github.run_number }}."
+          echo "Tệp nằm ở bản phát hành **android-moi-nhat**: https://github.com/${{ github.repository }}/releases/tag/android-moi-nhat" >> "$GITHUB_STEP_SUMMARY"
