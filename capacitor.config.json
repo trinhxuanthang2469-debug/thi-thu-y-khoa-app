@@ -12,5 +12,11 @@
     "backgroundColor": "#0B1F3A",
     "contentInset": "always",
     "scrollEnabled": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
   }
 }

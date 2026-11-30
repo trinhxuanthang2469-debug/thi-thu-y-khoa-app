@@ -82,11 +82,20 @@ shutil.copy(PKG + '/node_modules/fflate/umd/index.js', OUT + '/assets/gunzip.js'
 shutil.copy(PKG + '/brand/favicon.svg', OUT + '/favicon.svg')
 # Nội dung chỉ nằm trong ứng dụng; cho phép script nội tuyến vì Capacitor chèn cầu nối gốc trên WebView cũ.
 CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' " + API.rstrip('/') + "; base-uri 'none'; form-action 'none'"
+# Báo "đang online" cho trang quản trị: mã phiên ngẫu nhiên theo lần mở ứng dụng, 60 giây một lần khi đang mở
+PING = r"""(function(){var k='ttyk-sid',s,last=0;try{s=sessionStorage.getItem(k)}catch(e){}
+if(!s){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',a=new Uint8Array(24);crypto.getRandomValues(a);s='';for(var i=0;i<24;i++)s+=c[a[i]%c.length];try{sessionStorage.setItem(k,s)}catch(e){}}
+function ping(){if(document.visibilityState==='hidden')return;var n=Date.now();if(n-last<45000)return;last=n;
+var h={'Content-Type':'application/json','X-Requested-With':'ttyk'},t='';try{t=localStorage.getItem('ttyk-token')||''}catch(e){}if(t)h.Authorization='Bearer '+t;
+fetch(String(window.TTYK_API||'').replace(/\/$/,'')+'/api/ping',{method:'POST',headers:h,body:JSON.stringify({s:s}),credentials:'omit'}).catch(function(){})}
+setTimeout(ping,3000);setInterval(ping,60000);document.addEventListener('visibilitychange',ping)})();
+"""
 html = f'''<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Android: để hệ thống chừa chỗ cho thanh trạng thái, thanh điều hướng (tràn viền an toàn) */if(/Android/i.test(navigator.userAgent))document.getElementById('vp').setAttribute('content','width=device-width, initial-scale=1')</script>
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>Thi Thử Y Khoa</title>
 <meta name="theme-color" content="#0B1F3A">
@@ -103,6 +112,6 @@ html = f'''<!DOCTYPE html>
 </html>
 '''
 open(OUT + '/index.html', 'w').write(html)
-open(OUT + '/assets/app-config.js', 'w').write('// Cấu hình của ứng dụng di động\nwindow.TTYK_APP=true;\nwindow.TTYK_API=' + json.dumps(API) + ';\n')
+open(OUT + '/assets/app-config.js', 'w').write('// Cấu hình của ứng dụng di động\nwindow.TTYK_APP=true;\nwindow.TTYK_API=' + json.dumps(API) + ';\n' + PING)
 tot = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
 print('www built', v, 'bank', len(gz), 'total', tot)
