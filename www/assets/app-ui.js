@@ -238,7 +238,7 @@ sqDraw();
 app.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{sqNew(b.dataset.sq);sqDraw()});
 app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>quick(b.dataset.go));
 ['htry','htry2'].forEach(id=>document.getElementById(id).onclick=()=>quick(null))}
-function nav(on){const lk=(h,k,t)=>`<a href="#${h}" class="${on==k?'on':''}">${t}</a>`;return `<div class="hdr"><div class="wrap"><nav><a class="logo" href="#trang-chu" aria-label="Thi Thử Y Khoa – Trang chủ">${LOGO}</a><button class="burger" id="mb" aria-expanded="false" aria-controls="menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button><div class="menu" id="menu"><div class="links">${lk('trang-chu','home','Trang chủ')}${lk('luyen-tap','prac','Luyện nhanh')}${APPM?'':'<a href="/on-tap/">Ôn tập</a>'}${lk('chon-de','pick','Đề thi thử')}${lk('tien-do','prog','Tiến độ')}${lk('xep-hang','board','Xếp hạng')}${lk('ky-thi','info','Kỳ thi 2027')}</div>${authed()?`<span class="row acct">${ADMIN&&!APPM?'<a class="adm" href="/quan-tri/">Quản trị</a>':''}<a class="me" href="#dang-ky" title="Hồ sơ của bạn"><span class="av">${esc((P.name||P.username||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><span class="un">${esc(P.username||P.name)}</span></a><button class="out" id="lo" title="Đăng xuất" aria-label="Đăng xuất"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H3v12h3M10 5l3 3-3 3M13 8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đăng xuất</span></button></span>`:`<span class="row"><a class="btn sm ghost" href="#dang-nhap">Đăng nhập</a><a class="btn sm" href="#dang-ky">Đăng ký</a></span>`}</div></nav></div></div>`}
+function nav(on){const lk=(h,k,t)=>`<a href="#${h}" class="${on==k?'on':''}">${t}</a>`;return `<div class="hdr"><div class="wrap"><nav><a class="logo" href="#trang-chu" aria-label="Thi Thử Y Khoa – Trang chủ">${LOGO}</a><button class="burger" id="mb" aria-expanded="false" aria-controls="menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button><div class="menu" id="menu"><div class="links">${lk('trang-chu','home','Trang chủ')}${lk('luyen-tap','prac','Luyện nhanh')}${lk('minigame','game','Minigame')}${APPM?'':'<a href="/on-tap/">Ôn tập</a>'}${lk('chon-de','pick','Đề thi thử')}${lk('tien-do','prog','Tiến độ')}${lk('xep-hang','board','Xếp hạng')}${lk('ky-thi','info','Kỳ thi 2027')}</div>${authed()?`<span class="row acct">${ADMIN&&!APPM?'<a class="adm" href="/quan-tri/">Quản trị</a>':''}<a class="me" href="#dang-ky" title="Hồ sơ của bạn"><span class="av">${esc((P.name||P.username||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><span class="un">${esc(P.username||P.name)}</span></a><button class="out" id="lo" title="Đăng xuất" aria-label="Đăng xuất"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H3v12h3M10 5l3 3-3 3M13 8H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đăng xuất</span></button></span>`:`<span class="row"><a class="btn sm ghost" href="#dang-nhap">Đăng nhập</a><a class="btn sm" href="#dang-ky">Đăng ký</a></span>`}</div></nav></div></div>`}
 function pick(){if(!S.begun&&resume())return;const live=id=>S.begun&&!S.done&&EX===id&&Object.keys(S.ans).length>0;
 app.innerHTML=nav('pick')+`<div class="wrap"><section><h2>Chọn đề thi thử</h2><p class="sub">Bốn đề theo cấu trúc và ma trận của các Quyết định 22, 48, 49 và 51/QĐ-HĐYKQG. Mỗi lần làm bài, đề được rút ngẫu nhiên từ ngân hàng theo số câu của từng đề mục; thứ tự phương án được trộn. Nếu tải lại trang hoặc đóng trình duyệt giữa chừng, bài đang làm được giữ nguyên và đồng hồ vẫn tiếp tục tính. Muốn ôn ngắn, có lời giải ngay sau từng câu, hãy dùng <a href="#luyen-tap">Luyện nhanh</a>.</p><div class="grid">${Object.entries(EXAMS).map(([id,x])=>`<button class="card" data-ex="${id}"><span class="tag">MIỄN PHÍ</span><span class="name">${esc(x.spec)}</span><span class="desc">${esc(x.name)}</span><span class="desc">${esc(x.note)}</span><span class="desc" style="color:#FFC857;font-weight:600">${live(id)?'Tiếp tục làm bài':'Bắt đầu làm bài'}</span></button>`).join('')}</div><h3 style="margin:34px 0 6px;font-size:20px">Đề rút gọn 30 câu</h3><p class="sub">Rút ngẫu nhiên 30 câu từ đề theo ma trận, làm trong 40 phút (Y học dự phòng 45 phút). Phù hợp khi bạn chưa có đủ ba tiếng.</p><div class="seg">${Object.keys(EXAMS).map(id=>`<button class="segb" data-act="mini" data-id="${id}">${esc(SPEC_OF[id])}<small>30 câu · ${MINI_MIN(id)} phút</small></button>`).join('')}</div></section></div>`+foot();
 app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const id=b.dataset.ex;if(!authed()){next='#chon-de';location.hash=P&&P.verified?'#dang-nhap':'#dang-ky';return}if(!live(id))start(id);location.hash='#lam-bai'})}
@@ -409,9 +409,133 @@ if(!d){app.innerHTML=nav('pol')+`<div class="wrap"><section><h2>Chính sách và
 app.innerHTML=nav('pol')+`<div class="wrap"><section><p style="margin:0 0 8px;font-size:14px"><a href="#chinh-sach">Chính sách và quy định</a></p><h2>${esc(d.t)}</h2><p class="sub">${esc(OWN)} · ${esc(SITE)}</p>${d.s.map(x=>`<div class="rev"><h3 style="margin:0 0 10px;font-size:18px">${esc(x[0])}</h3><p style="margin:0;color:#C9D6E8;line-height:1.65">${esc(typeof x[1]=='function'?x[1]():x[1])}</p></div>`).join('')}</section></div>`+foot()}
 function hist(){const d=s=>{const x=new Date(s);return isNaN(x)?'':x.toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})};
 app.innerHTML=nav('hist')+`<div class="wrap"><section><h2>Kết quả của tôi</h2><p class="sub">${authed()?[P.username,P.name,P.email,P.phone,P.spec].filter(Boolean).map(esc).join(' · ')+' · <a href="#dang-ky">Sửa thông tin</a>':'<a href="#dang-nhap">Đăng nhập</a> hoặc <a href="#dang-ky">đăng ký</a> để xem và lưu kết quả.'}</p>${ST.failed?'<div class="note">Lần lưu gần nhất không thành công. Kết quả có thể chưa được ghi lại.</div>':''}${!authed()?'':H.length?`<div class="hrow head"><span>Thời điểm</span><span>Đề</span><span>Điểm</span><span>Thời gian</span></div>`+H.map(r=>`<div class="hrow"><span>${d(r.at)}</span><span>${esc(r.exam)}</span><span style="font-weight:700;color:#FFC857">${+r.ok|0}/${+r.total|0}</span><span>${fmt(+r.used|0)}</span></div>`).join(''):`<div class="note">Chưa có lần thi nào. <a href="#chon-de">Chọn đề thi thử</a> để bắt đầu.</div>`}<p style="font-size:13px;color:#C9D6E8;margin-top:20px">${where()}</p></section></div>`+foot()}
-function route(){const h=location.hash;if(h!='#dang-nhap')RS=false;if(h!='#dang-ky'&&h!='#dang-nhap')AV=null;if(h!='#dang-ky'&&!POL[h.slice(1)]&&h!='#chinh-sach')D=null;if(h!='#lam-bai'&&S.timer&&!S.done){/* đồng hồ vẫn chạy khi rời trang làm bài */}
+
+// ===== Minigame Ca trực =====
+let G=null,GH={tab:'day',data:null,err:'',busy:false};
+const GLV=[[0,'Sinh viên Y6'],[600,'Bác sĩ thực hành'],[1500,'Bác sĩ nội trú'],[3000,'Bác sĩ điều trị'],[5000,'Bác sĩ chính'],[8000,'Phó khoa'],[12000,'Trưởng khoa'],[18000,'Giáo sư']];
+const gLv=sc=>{let r=GLV[0],nx=null;for(const l of GLV){if(sc>=l[0])r=l;else{nx=l;break}}return {name:r[1],next:nx}};
+const GCASE=/\d+\s*tuổi|tháng tuổi|ngày tuổi|vào viện|nhập viện|đến khám|vào khám|bệnh nhân|người bệnh|sản phụ|thai phụ|bệnh nhi|\bcháu\b|\bbé\b|\btrẻ\b/i;
+const gIsCase=q=>!!(q&&q.s&&q.o&&q.o.length===4&&q.s.length>=110&&GCASE.test(q.s));
+const GPOOL={};
+function gPool(ex){if(GPOOL[ex])return GPOOL[ex];const B=BANK[ex]||[];let p=B.filter(gIsCase);if(p.length<40)p=B.filter(q=>q&&q.o&&q.o.length===4);return GPOOL[ex]=p}
+const gDay=()=>new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+function gRand(seed){let x=(seed>>>0)||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function gDaily(ex){const pool=gPool(ex),day=gDay();let h=7;for(const c of day+':'+ex)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;const r=gRand(h),idx=pool.map((_,i)=>i);
+ for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ return idx.slice(0,10).map(i=>{const q=pool[i];if(q.keep)return q;const o=[0,1,2,3];for(let k=3;k>0;k--){const j=Math.floor(r()*(k+1));[o[k],o[j]]=[o[j],o[k]]}return Object.assign({},q,{o:o.map(k=>q.o[k]),k:o.indexOf(q.k)})})}
+const gLS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},gSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const gBest=ex=>(gLS('ttyk-gbest')||{})[ex]||0;
+const gDone=ex=>{const d=gLS('ttyk-gday');return d&&d.day===gDay()&&d[ex]?d[ex]:null};
+const GGUEST=10,gLim=q=>Math.max(40,Math.min(90,Math.round(35+((q&&q.s?q.s.length:0)+(q&&q.o?q.o.join('').length:0))/22)));
+function gStart(ex,mode){if(G&&G.tm)clearInterval(G.tm);
+ const daily=mode==='day',qs=daily?gDaily(ex):shuffle(gPool(ex).slice()).slice(0,300).map(mix);
+ G={ex,mode,qs,i:0,score:0,lives:daily?0:3,combo:0,maxc:0,ok:0,n:0,res:[],help:{h50:!daily,time:!daily,skip:!daily},hide:[],end:0,left:0,lim:40,tm:null,ans:null,over:false,rec:false,sent:false};
+ gNext(true)}
+function gNext(first){if(!first)G.i++;G.ans=null;G.hide=[];
+ const guestCap=!authed()&&G.mode!=='day'&&G.n>=GGUEST;
+ if(G.i>=G.qs.length||(G.mode!=='day'&&G.lives<=0)||guestCap){G.guestCap=guestCap;return gOver()}
+ G.lim=gLim(G.qs[G.i]);G.end=Date.now()+G.lim*1000;G.left=G.lim;gPlay();if(G.tm)clearInterval(G.tm);G.tm=setInterval(gTick,200)}
+function gTick(){if(!G||G.ans!==null){return}G.left=Math.max(0,(G.end-Date.now())/1000);const b=document.getElementById('gtime'),t=document.getElementById('gsec');
+ if(b){b.style.width=Math.min(100,G.left/G.lim*100)+'%';b.classList.toggle('low',G.left<8)}if(t)t.textContent=Math.ceil(G.left)+' giây';if(G.left<=0)gAnswer(-1)}
+function gAnswer(j){if(!G||G.ans!==null)return;clearInterval(G.tm);G.tm=null;const q=G.qs[G.i],ok=j===q.k;G.ans=j;G.n++;
+ let pts=0;if(ok){G.combo++;G.maxc=Math.max(G.maxc,G.combo);G.ok++;const mult=1+Math.min(G.combo-1,10)*0.1;pts=Math.round((100+Math.round(120*Math.min(1,G.left/G.lim)))*mult);G.score+=pts}
+ else{G.combo=0;if(G.mode!=='day')G.lives--}
+ G.last={ok,pts,timeout:j<0};G.res.push({q,a:j,ok});
+ if(authed()){try{rec(G.ex,q,ok);wMark(G.ex,q,!ok);persist('W')}catch(e){}}
+ gPlay()}
+function gHelp(k){if(!G||G.ans!==null||!G.help[k])return;G.help[k]=false;const q=G.qs[G.i];
+ if(k==='h50'){const wrong=[0,1,2,3].filter(j=>j!==q.k);G.hide=shuffle(wrong).slice(0,2);gPlay()}
+ else if(k==='time'){G.end+=15000;G.lim+=15;gTick()}
+ else if(k==='skip'){clearInterval(G.tm);G.tm=null;G.qs.splice(G.i,1);G.i--;gNext()}}
+function gHearts(){if(G.mode==='day')return `<span class="gpill">Ca ${Math.min(G.i+1,G.qs.length)}/${G.qs.length}</span>`;let h='';for(let i=0;i<3;i++)h+=`<span class="gheart ${i<G.lives?'':'off'}" aria-hidden="true">♥</span>`;return `<span class="gpill" aria-label="Còn ${G.lives} mạng">${h}</span>`}
+function gPlay(){const q=G.qs[G.i],done=G.ans!==null,lv=gLv(G.score);const sp=q.s.match(RXQ),body=sp?sp[1]:q.s,askq=sp?sp[2]:'';
+ app.innerHTML=nav('game')+`<div class="wrap"><section class="gplay"><div class="ghud">${gHearts()}<span class="gpill gold">${G.score.toLocaleString('vi-VN')} điểm</span><span class="gpill">${G.combo>1?'Combo ×'+(1+Math.min(G.combo-1,10)*0.1).toFixed(1):'Combo —'}</span><span class="gpill dim">${esc(lv.name)}</span><button class="btn sm ghost" id="gquit">Kết thúc</button></div>
+ ${done?'':`<div class="gfix"><div class="gtrack"><div id="gtime" style="width:${Math.min(100,G.left/G.lim*100)}%"></div></div><div class="gsec" id="gsec">${Math.ceil(G.left)+' giây'}</div></div>`}
+ <div class="qbox gcase"><div class="qmeta"><span>Ca ${G.n+(done?0:1)} · ${esc(SPEC_OF[G.ex])}</span><span>${esc(q.vn||q.m||'')}</span></div><p class="stem" ${askq?'style="margin-bottom:12px"':''}>${esc(body)}</p>${askq?`<p class="ask" style="margin-bottom:18px">${esc(askq)}</p>`:''}
+ <div class="opts">${q.o.map((t,j)=>G.hide.includes(j)&&!done?'':`<button class="opt ${done?(j===q.k?'right':j===G.ans?'wrong':''):''}" data-gj="${j}" ${done?'disabled':''}><span>${L[j]}. ${esc(t)}${done&&j===q.k?' — đáp án đúng':done&&j===G.ans?' — bạn chọn':''}</span></button>`).join('')}</div>
+ ${done?`<div class="gres ${G.last.ok?'ok':'no'}">${G.last.ok?`Chính xác! +${G.last.pts} điểm${G.combo>1?' · chuỗi '+G.combo+' ca':''}`:(G.last.timeout?'Hết giờ!':'Chưa đúng.')+(G.mode==='day'?'':` Còn ${G.lives} mạng.`)}</div>${q.e?`<div class="exp" id="gexp"><strong style="color:#fff">Giải thích:</strong> ${esc(q.e)}</div>`:''}<div class="qnav"><span></span><button class="btn" id="gnext">${(G.mode!=='day'&&G.lives<=0)||G.i>=G.qs.length-1?'Xem kết quả':'Ca tiếp theo'}</button></div>`
+ :`<div class="ghelp"><button class="btn sm ghost" data-gh="h50" ${G.help.h50?'':'disabled'}>50:50</button><button class="btn sm ghost" data-gh="time" ${G.help.time?'':'disabled'}>+15 giây</button><button class="btn sm ghost" data-gh="skip" ${G.help.skip?'':'disabled'}>Bỏ qua ca</button>${G.mode==='day'?'<span class="gnote">Thử thách hôm nay không có trợ giúp</span>':''}</div>`}</div></section></div>`;
+ app.querySelectorAll('[data-gj]').forEach(b=>b.onclick=()=>gAnswer(+b.dataset.gj));
+ app.querySelectorAll('[data-gh]').forEach(b=>b.onclick=()=>gHelp(b.dataset.gh));
+ const nx=document.getElementById('gnext');if(nx){nx.onclick=()=>{gNext();window.scrollTo(0,0)};nx.focus({preventScroll:true});const ex=document.getElementById('gexp');if(ex&&nx.getBoundingClientRect().bottom>innerHeight)nx.scrollIntoView({block:'end'})}
+ document.getElementById('gquit').onclick=()=>{if(G.ans===null&&G.n===0){clearInterval(G.tm);G=null;game();return}clearInterval(G.tm);G.tm=null;gOver()}}
+function gOver(){if(G.tm){clearInterval(G.tm);G.tm=null}G.over=true;
+ if(!G.rec){G.rec=true;if(G.mode==='day'){const d=gLS('ttyk-gday');const o=d&&d.day===gDay()?d:{day:gDay()};if(!o[G.ex])o[G.ex]={score:G.score,ok:G.ok,n:G.n};gSet('ttyk-gday',o)}
+  const b=gLS('ttyk-gbest')||{};G.newBest=G.mode!=='day'&&G.score>(b[G.ex]||0)&&G.score>0;if(G.newBest){b[G.ex]=G.score;gSet('ttyk-gbest',b)}
+  if(G.mode==='day'&&authed()&&ST.mode=='api'&&G.n>0)call('POST','api/game',{spec:G.ex,score:G.score,ok:G.ok,n:G.n}).then(()=>{G.sent=true;GH.data=null}).catch(()=>{})}
+ const lv=gLv(G.score),bad=G.res.filter(r=>!r.ok);
+ app.innerHTML=nav('game')+`<div class="wrap"><section><h2>${G.mode==='day'?'Kết quả thử thách hôm nay':'Hết ca trực'}</h2><p class="sub">${esc(SPEC_OF[G.ex])}${G.guestCap?' · Khách được chơi '+GGUEST+' ca, đăng ký miễn phí để chơi không giới hạn':''}</p>
+ <div class="gend"><div><div class="gbig">${G.score.toLocaleString('vi-VN')}</div><div class="gsmall">điểm</div></div><div><div class="gbig">${G.ok}/${G.n}</div><div class="gsmall">ca đúng</div></div><div><div class="gbig">${G.maxc}</div><div class="gsmall">chuỗi dài nhất</div></div><div><div class="gbig" style="font-size:24px">${esc(lv.name)}</div><div class="gsmall">${lv.next?'Cần '+(lv.next[0]-G.score).toLocaleString('vi-VN')+' điểm nữa để lên '+esc(lv.next[1]):'Cấp cao nhất'}</div></div></div>
+ ${G.newBest?'<div class="note" style="border-color:var(--gold)">Kỷ lục mới của bạn ở chức danh này!</div>':''}
+ ${G.mode==='day'&&!authed()?'<div class="note">Đăng nhập để điểm thử thách hôm nay được tính vào bảng xếp hạng ngày.</div>':''}
+ <div class="row" style="justify-content:flex-start;margin:6px 0 24px"><button class="btn" id="gagain">${G.mode==='day'?'Chơi Ca trực đêm':'Trực ca mới'}</button><button class="btn ghost" id="gimg">Lưu ảnh kết quả</button><button class="btn ghost" id="gshare">Chia sẻ</button>${authed()&&bad.length?'<a class="btn ghost" href="#luyen-tap" id="gwrong">Ôn các ca sai</a>':''}${!authed()?'<a class="btn ghost" href="#dang-ky">Đăng ký miễn phí</a>':''}<a class="btn ghost" href="#minigame" id="ghome">Về trang minigame</a></div>
+ ${bad.length?`<h3 style="margin:0 0 12px">Các ca chưa đúng (${bad.length})</h3>`+bad.map((r,i)=>`<details class="gbad"><summary>${esc(r.q.s.length>150?r.q.s.slice(0,150)+'…':r.q.s)}</summary><p class="stem" style="font-size:15px">${esc(r.q.s)}</p><p><span class="pill ok">Đáp án đúng</span> ${L[r.q.k]}. ${esc(r.q.o[r.q.k])}</p>${r.a>=0?`<p><span class="pill no">Bạn chọn</span> ${L[r.a]}. ${esc(r.q.o[r.a])}</p>`:'<p><span class="pill no">Hết giờ</span></p>'}${r.q.e?`<div class="exp">${esc(r.q.e)}</div>`:''}</details>`).join(''):''}
+ </section></div>`+foot();
+ document.getElementById('gagain').onclick=()=>{gStart(G.ex,'night');window.scrollTo(0,0)};
+ document.getElementById('ghome').onclick=e=>{e.preventDefault();G=null;game()};
+ const gw=document.getElementById('gwrong');if(gw)gw.onclick=e=>{e.preventDefault();PR=null;PS.ex=G.ex;pWrong(G.ex);location.hash='#luyen-tap'};
+ document.getElementById('gimg').onclick=gImage;
+ document.getElementById('gshare').onclick=()=>{const url='https://'+SITE+'/#minigame',t=`Tôi đạt ${G.score.toLocaleString('vi-VN')} điểm (${G.ok}/${G.n} ca đúng, cấp ${gLv(G.score).name}) ở minigame Ca trực – ${SPEC_OF[G.ex]}. Bạn thử xem được bao nhiêu điểm:`;
+  if(navigator.share)navigator.share({title:'Minigame Ca trực',text:t,url}).catch(()=>{});else{const s=t+' '+url;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Đã chép nội dung, dán vào nhóm hoặc bài viết để chia sẻ.'),()=>prompt('Chép nội dung này để chia sẻ:',s))}};
+ window.scrollTo(0,0)}
+function gWrap(c,t,x,y,w,lh){const words=t.split(' ');let line='';for(const wd of words){const tt=line?line+' '+wd:wd;if(c.measureText(tt).width>w&&line){c.fillText(line,x,y);y+=lh;line=wd}else line=tt}if(line)c.fillText(line,x,y);return y}
+function gImage(){const W=1080,cv=document.createElement('canvas');cv.width=W;cv.height=W;const c=cv.getContext('2d'),lv=gLv(G.score);
+ const g=c.createLinearGradient(0,0,W,W);g.addColorStop(0,'#0B1F3A');g.addColorStop(1,'#163763');c.fillStyle=g;c.fillRect(0,0,W,W);
+ c.strokeStyle='#FFC857';c.lineWidth=6;c.strokeRect(40,40,W-80,W-80);c.textAlign='center';
+ c.fillStyle='#FFC857';c.font='700 40px Inter, Arial, sans-serif';c.fillText('MINIGAME CA TRỰC',W/2,150);
+ c.fillStyle='#C9D6E8';c.font='500 34px Inter, Arial, sans-serif';c.fillText(SPEC_OF[G.ex]+(G.mode==='day'?' · Thử thách '+gDay().split('-').reverse().join('/'):''),W/2,205);
+ c.fillStyle='#FFFFFF';c.font='800 190px Inter, Arial, sans-serif';c.fillText(G.score.toLocaleString('vi-VN'),W/2,440);
+ c.fillStyle='#C9D6E8';c.font='500 40px Inter, Arial, sans-serif';c.fillText('điểm',W/2,500);
+ c.fillStyle='#FFC857';c.font='800 64px Inter, Arial, sans-serif';c.fillText(lv.name,W/2,620);
+ c.fillStyle='#FFFFFF';c.font='600 44px Inter, Arial, sans-serif';c.fillText(G.ok+'/'+G.n+' ca đúng · chuỗi dài nhất '+G.maxc,W/2,710);
+ c.fillStyle='#C9D6E8';c.font='500 36px Inter, Arial, sans-serif';gWrap(c,'Ôn thi đánh giá năng lực hành nghề bằng ca lâm sàng, miễn phí.',W/2,830,W-200,48);
+ c.fillStyle='#FFC857';c.font='700 46px Inter, Arial, sans-serif';c.fillText(SITE,W/2,960);
+ cv.toBlob(b=>{if(!b)return;const f=new File([b],'ca-truc-'+G.score+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Minigame Ca trực'}).catch(()=>{});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Đã lưu ảnh kết quả.')}},'image/png')}
+function gLoadTop(ex){if(ST.mode!='api'){GH.err='';GH.data={rows:[],off:true};return}GH.busy=true;GH.err='';
+ call('GET','api/game/top?spec='+encodeURIComponent(ex)).then(d=>{GH.data=d;GH.ex=ex}).catch(e=>{GH.err=e.message;GH.data=null}).then(()=>{GH.busy=false;if(location.hash=='#minigame'&&(!G||G.over))game(true)})}
+function game(keep){if(G&&!G.over){if(G.ans===null&&!G.tm){G.end=Date.now()+G.left*1000;G.tm=setInterval(gTick,200)}return gPlay()}
+ if(G&&G.over&&!keep){G=null}
+ const ex=GH.sel||PS.ex||specKey(),pool=gPool(ex),dd=gDone(ex),best=gBest(ex);
+ if(!keep||GH.ex!==ex)gLoadTop(ex);
+ const d=GH.ex===ex?GH.data:null,rows=d&&d.rows?d.rows:[];
+ app.innerHTML=nav('game')+`<div class="wrap"><section><h2>Minigame Ca trực</h2><p class="sub">Mỗi ca là một tình huống lâm sàng lấy từ ngân hàng đề, thời gian 40–90 giây tùy độ dài ca. Trả lời đúng liên tiếp để nhân điểm và lên cấp từ Sinh viên Y6 đến Giáo sư.</p>
+ <div class="seg" style="margin-bottom:20px">${Object.entries(SPEC_OF).map(([id,n])=>`<button class="segb ${ex==id?'on':''}" data-gsp="${id}">${esc(n)}<small>${gPool(id).length} tình huống</small></button>`).join('')}</div>
+ <div class="grid" style="margin-bottom:28px"><button class="card" id="gnight"><span class="tag">Chơi không giới hạn</span><span class="name">Ca trực đêm</span><span class="desc">3 mạng, thời gian theo độ dài ca. Trợ giúp: 50:50, +15 giây, bỏ qua ca (mỗi loại 1 lần). Sai 3 ca là hết ca trực.${best?`<br><strong style="color:#fff">Kỷ lục của bạn: ${best.toLocaleString('vi-VN')} điểm</strong>`:''}${!authed()?`<br>Khách chơi được ${GGUEST} ca, đăng nhập để chơi tiếp.`:''}</span></button>
+ <button class="card" id="gday"><span class="tag">Đổi đề mỗi ngày</span><span class="name">Thử thách hôm nay</span><span class="desc">10 ca giống nhau cho mọi người trong ngày ${gDay().split('-').reverse().join('/')}, không trợ giúp. Chỉ lượt chơi đầu tiên được tính vào bảng xếp hạng ngày.${dd?`<br><strong style="color:#fff">Hôm nay bạn đạt ${dd.score.toLocaleString('vi-VN')} điểm (${dd.ok}/${dd.n} ca). Chơi lại không tính điểm.</strong>`:''}</span></button></div>
+ <h3 style="margin:0 0 6px">Bảng xếp hạng thử thách hôm nay · ${esc(SPEC_OF[ex])}</h3><p class="sub" style="margin-bottom:14px">Chỉ hiện người đã ghi danh. Xem cả bảng tuần ở trang <a href="#xep-hang" id="gtolb">Xếp hạng</a>.</p>
+ ${GH.err?`<div class="note">${esc(GH.err)}</div>`:d&&d.off?'<div class="note">Bảng xếp hạng chỉ có trên bản chính thức.</div>':!d?'<div class="note">Đang tải…</div>':rows.length?`<div class="glb">${rows.map(r=>`<div class="glrow ${r.me?'me':''}"><span>${r.rank}</span><span>${esc(r.name)}</span><span>${r.ok}/${r.n} ca</span><strong>${Number(r.score).toLocaleString('vi-VN')}</strong></div>`).join('')}</div>`:'<div class="note">Chưa có ai chơi thử thách hôm nay. Hãy là người đầu tiên!</div>'}
+ ${d&&d.me&&!d.me.on?'<div class="note">Bạn chưa ghi danh nên tên không hiện trên bảng. Ghi danh ở trang Xếp hạng.</div>':''}
+ </section></div>`+foot();
+ const tl=document.getElementById('gtolb');if(tl)tl.onclick=()=>{LBG.tab='game';LBG.spec=ex;LBG.key=''};
+ app.querySelectorAll('[data-gsp]').forEach(b=>b.onclick=()=>{GH.sel=b.dataset.gsp;GH.data=null;game()});
+ document.getElementById('gnight').onclick=()=>{gStart(ex,'night');window.scrollTo(0,0)};
+ document.getElementById('gday').onclick=()=>{gStart(ex,'day');window.scrollTo(0,0)};
+ if(!pool.length){document.getElementById('gnight').disabled=true;document.getElementById('gday').disabled=true}}
+// ----- Trang Xếp hạng: thêm thẻ "Minigame Ca trực" (hôm nay / tuần này) -----
+let LBG={tab:'q',spec:null,per:'day',data:null,err:'',key:''};
+const _boardQ=board;
+function lbgLoad(){const key=LBG.spec+'|'+LBG.per;LBG.key=key;LBG.data=null;LBG.err='';
+ call('GET','api/game/top?spec='+encodeURIComponent(LBG.spec)+'&period='+LBG.per).then(d=>{if(LBG.key===key)LBG.data=d},e=>{if(LBG.key===key)LBG.err=e.message}).then(()=>{if(location.hash=='#xep-hang'&&LBG.tab=='game')board(true)})}
+board=function(keep){_boardQ(keep);if(ST.mode!='api')return;const sec=app.querySelector('.wrap section');if(!sec)return;
+ const tabs=`<div class="seg lbtabs" style="margin-bottom:18px"><button class="segb ${LBG.tab=='q'?'on':''}" data-lbt="q">Câu đúng trong tuần</button><button class="segb ${LBG.tab=='game'?'on':''}" data-lbt="game">Minigame Ca trực</button></div>`;
+ if(LBG.tab!='game'){sec.insertAdjacentHTML('afterbegin',tabs)}
+ else{if(LBG.spec===null)LBG.spec=LB.spec||'';if(!keep||!LBG.key)lbgLoad();
+  const d=LBG.data,wk=d&&d.from?d.from.split('-').reverse().join('/'):'',rows=d?d.rows:[];
+  sec.innerHTML=tabs+`<h2>Bảng xếp hạng minigame</h2><p class="sub">${LBG.per=='day'?'Điểm lượt đầu tiên của Thử thách hôm nay':'Cộng điểm Thử thách hôm nay các ngày trong tuần'+(wk?' (từ '+wk+')':'')} trong minigame <a href="#minigame">Ca trực</a>. Chỉ hiện những người đã ghi danh.</p>
+  <div class="seg" style="margin-bottom:12px">${[['day','Hôm nay'],['week','Tuần này']].map(([v,n])=>`<button class="segb ${LBG.per==v?'on':''}" data-lbp="${v}">${n}</button>`).join('')}</div>
+  <div class="seg" style="margin-bottom:20px">${[['','Tất cả']].concat(Object.entries(SPEC_OF)).map(([id,n])=>`<button class="segb ${LBG.spec==id?'on':''}" data-lbs="${id}">${esc(n)}</button>`).join('')}</div>
+  ${LBG.err?`<div class="note">${esc(LBG.err)}</div>`:!d?'<div class="note">Đang tải bảng xếp hạng…</div>':rows.length?`<div class="lbrow head"><span>Hạng</span><span>Tên</span><span>Điểm</span><span>Ca đúng</span><span>Facebook</span></div>`+rows.map(r=>`<div class="lbrow ${r.me?'me':''}"><span class="lbr">${r.rank}</span><span><b>${esc(r.name)}</b>${r.me?' <small>(bạn)</small>':''}${LBG.per=='week'?`<small> · ${r.plays} lượt</small>`:''}</span><span style="font-weight:700;color:var(--gold)">${Number(r.score).toLocaleString('vi-VN')}</span><span>${r.ok}/${r.n}</span><span>${r.fb&&/^https:\/\//.test(r.fb)?`<a href="${esc(r.fb)}" target="_blank" rel="noopener nofollow ugc">Kết bạn</a>`:r.hasFb?'<a href="#dang-nhap">Đăng nhập để xem</a>':'—'}</span></div>`).join(''):`<div class="note">${LBG.per=='day'?'Hôm nay':'Tuần này'} chưa có ai trên bảng minigame. <a href="#minigame">Chơi Thử thách hôm nay</a> để ghi tên đầu tiên.</div>`}
+  ${d&&d.me?`<p class="sub" style="margin:14px 0 0">Điểm của bạn ${LBG.per=='day'?'hôm nay':'tuần này'}: <b style="color:#fff">${Number(d.me.score||0).toLocaleString('vi-VN')}</b> (${d.me.ok||0}/${d.me.n||0} ca đúng)${d.me.on?'':' · bạn chưa ghi danh nên tên chưa hiện trên bảng'}.</p>`:''}
+  <div class="row" style="justify-content:flex-start;margin-top:18px"><a class="btn sm" href="#minigame">Chơi minigame</a></div>`}
+ sec.querySelectorAll('[data-lbt]').forEach(b=>b.onclick=()=>{LBG.tab=b.dataset.lbt;board(LBG.tab=='game'&&LBG.key?true:false)});
+ sec.querySelectorAll('[data-lbp]').forEach(b=>b.onclick=()=>{LBG.per=b.dataset.lbp;LBG.key='';board(true)});
+ sec.querySelectorAll('[data-lbs]').forEach(b=>b.onclick=()=>{LBG.spec=b.dataset.lbs;LBG.key='';board(true)})};
+
+function route(){const h=location.hash;if(h!='#minigame'&&G&&G.tm){clearInterval(G.tm);G.tm=null}if(h!='#dang-nhap')RS=false;if(h!='#dang-ky'&&h!='#dang-nhap')AV=null;if(h!='#dang-ky'&&!POL[h.slice(1)]&&h!='#chinh-sach')D=null;if(h!='#lam-bai'&&S.timer&&!S.done){/* đồng hồ vẫn chạy khi rời trang làm bài */}
 if(h!='#luyen-tap'&&PR&&PR.done)PR=null;
-({'#luyen-tap':practice,'#chon-de':pick,'#ky-thi':info,'#lam-bai':exam,'#ket-qua':result,'#dang-nhap':signin,'#dang-ky':login,'#lich-su':hist,'#tien-do':prog,'#xep-hang':board,'#chinh-sach':policy,'#chinh-sach-bao-mat':policy,'#giai-quyet-khieu-nai':policy,'#chinh-sach-gia':policy,'#chinh-sach-thanh-toan':policy,'#dieu-kien-dich-vu':policy,'#chinh-sach-hoan-tien':policy}[h]||home)();window.scrollTo(0,0)}
+({'#luyen-tap':practice,'#chon-de':pick,'#ky-thi':info,'#lam-bai':exam,'#ket-qua':result,'#dang-nhap':signin,'#dang-ky':login,'#lich-su':hist,'#tien-do':prog,'#xep-hang':board,'#minigame':game,'#chinh-sach':policy,'#chinh-sach-bao-mat':policy,'#giai-quyet-khieu-nai':policy,'#chinh-sach-gia':policy,'#chinh-sach-thanh-toan':policy,'#dieu-kien-dich-vu':policy,'#chinh-sach-hoan-tien':policy}[h]||home)();window.scrollTo(0,0)}
 (function(){try{const u=new URL(location.href),o=u.searchParams.get('ot');if(o!==null){u.searchParams.delete('ot');if(/^(yk|rh|ct|dp)\.\d{1,3}$/.test(o)){const p=o.split('.');window.__OT={x:p[0],n:+p[1]};u.hash='#luyen-tap'}history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})();
 window.addEventListener('hashchange',route);window.addEventListener('beforeunload',e=>{if(S.begun&&!S.done&&S.timer&&!S.saved){e.preventDefault();e.returnValue=''}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.timer&&!S.done)tick()});route();
 initStore().then(()=>{if(resume())return;const h=location.hash;if(h!='#lam-bai'&&h!='#ket-qua')route()});
