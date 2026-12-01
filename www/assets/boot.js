@@ -1,6 +1,6 @@
 // Tải ngân hàng câu hỏi có sẵn trong ứng dụng (JSON nén gzip), giải nén rồi khởi động.
 (async()=>{
-const V='6f7e41d1fd',SIZE=2185497,msg=document.getElementById('boot-msg'),bar=document.getElementById('boot-bar');
+const V='86707a6a55',SIZE=2185497,msg=document.getElementById('boot-msg'),bar=document.getElementById('boot-bar');
 const say=t=>{if(msg)msg.textContent=t},pct=p=>{if(bar)bar.style.width=Math.min(100,Math.round(p*100))+'%'};
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src+'?v='+V;s.onload=ok;s.onerror=()=>no(new Error(src));document.body.appendChild(s)});
 try{

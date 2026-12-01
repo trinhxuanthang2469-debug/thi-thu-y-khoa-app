@@ -245,4 +245,5 @@ a.card.fx-hov::after,button.card.fx-hov::after{opacity:1}
 #fx-cf{position:fixed;inset:0;pointer-events:none;z-index:9999}
 @media (prefers-reduced-motion:reduce){.btn,.btn:active,button.opt,label.opt,a.card,button.card,.hdr .links a{transition:none!important;transform:none!important}
 .fx-flip,.fx-lift,.fx-shake,.fx-unfold,.fx-qin,.fx-coin,.fx-rise,.fx-press,.bar-f.fx-grow{animation:none!important}}
+@media(min-width:901px){.hdr .menu>.row:not(.acct){flex-wrap:nowrap;white-space:nowrap}}@media(min-width:901px) and (max-width:1340px){.hdr .links a{padding:7px 8px;font-size:14px}.hdr nav{gap:10px}}
 .boot{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);font-size:15px;padding:30vh 24px 60px;text-align:center}.boot .bt{width:min(320px,80vw);height:6px;border-radius:3px;background:var(--card);overflow:hidden}.boot .bt i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}body{padding-bottom:var(--ad-h,0px)}.toast{bottom:calc(18px + var(--ad-h,0px))}*{-webkit-tap-highlight-color:transparent}
